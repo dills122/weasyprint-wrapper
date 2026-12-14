@@ -31,6 +31,8 @@ jobs:
         run: npm ci
 
       - name: Lint
+        # ESLint 10 requires Node 20.19 or newer.
+        if: matrix.node != 18
         run: npm run lint
 
       - name: Format check
